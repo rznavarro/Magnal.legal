@@ -1,0 +1,208 @@
+/* ─── TOPBAR ─────────────────────────────────────── */
+.topbar {
+  background: var(--navy);
+  color: rgba(255,255,255,0.75);
+  font-family: var(--font-grotesk);
+  font-size: 12.5px;
+  padding: 8px 0;
+  position: relative;
+  z-index: 200;
+}
+
+.topbar__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar__contact {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.topbar__contact a,
+.topbar__contact span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255,255,255,0.75);
+  transition: color 150ms ease;
+}
+.topbar__contact a:hover { color: var(--terracota-light); }
+
+.topbar__social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topbar__social a {
+  display: flex;
+  align-items: center;
+  color: rgba(255,255,255,0.6);
+  transition: color 150ms ease;
+}
+.topbar__social a:hover { color: var(--terracota-light); }
+
+/* ─── NAVBAR ─────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: transparent;
+  transition:
+    background 300ms var(--ease-in-out),
+    backdrop-filter 300ms var(--ease-in-out),
+    box-shadow 300ms var(--ease-in-out);
+}
+
+/* Estado al hacer scroll */
+.navbar.scrolled {
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 24px rgba(0,0,0,0.08);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  transition: padding 300ms var(--ease-in-out);
+}
+
+.navbar.scrolled .navbar__inner {
+  padding: 14px 0;
+}
+
+/* Logo */
+.navbar__logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  color: var(--white);
+  transition: color 300ms ease;
+}
+.navbar__logo-main {
+  font-family: var(--font-grotesk);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+.navbar__logo-sub {
+  font-family: var(--font-grotesk);
+  font-weight: 400;
+  font-size: 9px;
+  letter-spacing: 3.5px;
+  opacity: 0.7;
+  margin-top: 3px;
+}
+.navbar.scrolled .navbar__logo { color: var(--navy); }
+
+/* Links */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.navbar__links a {
+  font-family: var(--font-grotesk);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.1px;
+  color: rgba(255,255,255,0.88);
+  position: relative;
+  transition: color 200ms ease;
+}
+
+.navbar__links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--terracota);
+  border-radius: 2px;
+  transition: width 250ms var(--ease-out);
+}
+
+.navbar__links a:hover { color: white; }
+.navbar__links a:hover::after { width: 100%; }
+
+.navbar.scrolled .navbar__links a { color: var(--navy); }
+.navbar.scrolled .navbar__links a:hover { color: var(--terracota); }
+
+/* CTA botón */
+.navbar__cta .btn-primary {
+  font-size: 14px;
+  padding: 11px 22px;
+}
+
+/* ─── HAMBURGUESA ────────────────────────────────── */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+  cursor: pointer;
+}
+.navbar__hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: all 280ms var(--ease-out);
+}
+.navbar.scrolled .navbar__hamburger span { background: var(--navy); }
+
+.navbar__hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.navbar__hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.navbar__hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ─── MENÚ MÓVIL ─────────────────────────────────── */
+.navbar__mobile {
+  display: none;
+  flex-direction: column;
+  background: white;
+  border-top: 1px solid var(--gray-mid);
+  padding: 8px 0 20px;
+  gap: 0;
+}
+.navbar__mobile.open { display: flex; }
+
+.navbar__mobile a {
+  font-family: var(--font-grotesk);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--navy);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--gray-mid);
+  transition: color 150ms ease;
+}
+.navbar__mobile a:hover { color: var(--terracota); }
+
+.navbar__mobile .btn {
+  margin-top: 16px;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .navbar__links,
+  .navbar__cta { display: none; }
+  .navbar__hamburger { display: flex; }
+  .topbar__contact .topbar__address { display: none; }
+}
+
+@media (max-width: 480px) {
+  .topbar { display: none; }
+}
